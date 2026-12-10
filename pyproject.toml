@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mtr-arrival-alarm"
+version = "0.1.0"
+description = "Terminal prototype that warns a Tuen Ma Line passenger before their destination."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "types-requests>=2.31",
+]
+
+[project.scripts]
+mtr-alarm = "mtr_alarm.__main__:main"
+
+[tool.setuptools]
+packages = ["mtr_alarm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["mtr_alarm", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["mtr_alarm", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
